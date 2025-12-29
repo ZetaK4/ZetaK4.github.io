@@ -1,0 +1,314 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0f1a;
+    color: #eaeaea;
+    margin: 0;
+}
+
+.header {
+    text-align: center;
+    padding: 30px 10px;
+    background: linear-gradient(135deg, #6f00ff, #00d4ff);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+.header p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.categorias {
+    max-width: 1200px;
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: radial-gradient(circle at top, #1a1d3a, #0b0d18);
+}
+
+
+.categorias button {
+    position: relative;
+    background: rgba(20, 20, 45, .6);
+    border: 1px solid rgba(120, 0, 255, .45);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: .5px;
+    backdrop-filter: blur(6px);
+    transition: all .35s ease;
+    overflow: hidden;
+}
+
+.categorias button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, #7a00ff, #00eaff);
+    opacity: 0;
+    transition: .4s;
+    z-index: -1;
+}
+
+.categorias button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 18px rgba(120, 0, 255, .6), 0 0 35px rgba(0, 234, 255, .35);
+}
+
+.categorias button:hover::before {
+    opacity: .25;
+}
+
+.categorias button.activo {
+    background: linear-gradient(120deg, #7a00ff, #00eaff);
+    box-shadow: 0 0 18px rgba(120, 0, 255, .8), 0 0 45px rgba(0, 234, 255, .7);
+    transform: scale(1.08);
+}
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: auto;
+}
+
+.categoria {
+    padding: 30px;
+    opacity: 0;
+    transform: translateY(80px);
+    transition: all 0.8s cubic-bezier(.22, .61, .36, 1);
+}
+
+.categoria.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.categoria h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.producto {
+    background: #16182b;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(111, 0, 255, 0.15);
+    transition: transform 0.25s, box-shadow 0.25s;
+    perspective: 1000px;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: aparecer 0.6s forwards;
+}
+
+.producto img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    transition: transform .4s ease;
+}
+
+.producto:hover {
+    transform: rotateX(6deg) rotateY(-6deg) scale(1.03);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+}
+
+.producto:hover img {
+    transform: scale(1.12);
+}
+
+.producto h3 {
+    font-size: 15px;
+    margin: 15px 0 10px;
+    transition: transform .3s ease;
+}
+
+.producto .precio {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00d4ff;
+    transition: transform .3s ease;
+}
+
+.producto:hover h3,
+.producto:hover .precio {
+    transform: translateY(-6px);
+}
+
+.btn-comprar {
+    display: inline-block;
+    background: linear-gradient(45deg, #00f0ff, #0077ff);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 12px;
+    box-shadow: 0 0 0 rgba(0, 240, 255, .7);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.btn-comprar:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 18px rgba(0, 240, 255, .9), 0 0 35px rgba(0, 120, 255, .8);
+}
+
+.buscador {
+    text-align: center;
+    margin: 25px 0;
+}
+
+#search {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,234,255,.5);
+    background: #050713;
+    color: #00eaff;
+    font-size: 16px;
+    box-shadow: inset 0 0 15px rgba(0,234,255,.25), 0 0 25px rgba(0,234,255,.35);
+}
+
+.producto.oculto {
+    display: none !important;
+}
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding: 25px 0;
+}
+
+.filtros button {
+    position: relative;
+    padding: 14px 30px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #12152b, #090b1c);
+    border: 1px solid rgba(0, 200, 255, .5);
+    color: #00eaff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all .35s ease;
+    box-shadow: inset 0 0 12px rgba(0, 200, 255, .25), 0 8px 0 #050613, 0 0 20px rgba(0, 200, 255, .3);
+}
+
+.filtros button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #00eaff, #7a00ff);
+    opacity: 0;
+    transition: .4s;
+    z-index: -1;
+}
+
+.filtros button:hover {
+    transform: scale(1.05);
+    box-shadow: inset 0 0 14px rgba(0, 200, 255, .35), 0 12px 0 #050613, 0 0 35px rgba(0, 200, 255, .7);
+}
+
+.filtros button.activo {
+    background: linear-gradient(120deg, #00eaff, #7a00ff);
+    color: #020316;
+    transform: scale(1.08);
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, .45), 0 4px 0 #050613, 0 0 45px rgba(0, 200, 255, .9);
+}
+
+.search-panel {
+    max-width: 900px;
+    margin: 40px auto 60px;
+    background: radial-gradient(circle at top, #14183a, #080b1f);
+    border-radius: 28px;
+    padding: 35px 30px;
+    box-shadow: 0 0 80px rgba(0,0,0,.7), inset 0 0 50px rgba(120,0,255,.25);
+}
+
+/* BOTON SUBIR ARRIBA */
+#btnTop {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#00eaff,#6f00ff,#00eaff);
+    background-size: 300% 300%;
+    animation: rgb 6s linear infinite;
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 0 25px rgba(0,234,255,.9), 0 0 60px rgba(120,0,255,.8);
+    transition: opacity 0.5s ease, transform 0.3s ease;
+}
+
+#btnTop img {
+    width: 34px;
+    filter: drop-shadow(0 0 8px #00eaff);
+}
+
+#btnTop .glow {
+    position: absolute;
+    inset: -6px;
+    background: conic-gradient(#00eaff,#6f00ff,#00eaff,#00eaff);
+    filter: blur(18px);
+    opacity: 0.75;
+    animation: spin 3s linear infinite;
+    z-index: 1;
+}
+
+#btnTop.mostrar {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#btnTop:hover {
+    transform: scale(1.15);
+    box-shadow:0 0 40px rgba(0,234,255,1),0 0 100px rgba(120,0,255,.9);
+}
+
+@keyframes rgb{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:none}
+}
+
+/* Efecto escalonado de aparición de productos */
+.productos .producto:nth-child(1) { animation-delay: 0s; }
+.productos .producto:nth-child(2) { animation-delay: 0.1s; }
+.productos .producto:nth-child(3) { animation-delay: 0.2s; }
+.productos .producto:nth-child(4) { animation-delay: 0.3s; }
+.productos .producto:nth-child(5) { animation-delay: 0.4s; }
+.productos .producto:nth-child(6) { animation-delay: 0.5s; }
+.productos .producto:nth-child(7) { animation-delay: 0.6s; }
+.productos .producto:nth-child(8) { animation-delay: 0.7s; }
